@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Northbridge Clubs Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="brand-wrap">
+      <div class="brand-icon" aria-hidden="true">★</div>
+      <div>
+        <p class="eyebrow">Northbridge School</p>
+        <h1>Clubs and Activities Finder</h1>
+      </div>
+    </div>
+
+    <nav class="top-nav" aria-label="Primary navigation">
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navList">Menu</button>
+      <ul id="navList">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#clubs">Clubs</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#join">Join</a></li>
+        <li><a href="#help">Help</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section id="home" class="hero panel active-panel" tabindex="-1">
+      <div class="hero-copy">
+        <p class="eyebrow">Find something that fits you</p>
+        <h2>Explore clubs, try activities, and get involved.</h2>
+        <p>
+          This website helps students discover after-school clubs and special events. You can browse popular options,
+          check a few details, and send a quick interest form.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#clubs">Browse clubs</a>
+          <a class="button secondary" href="#events">See events</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>This week at Northbridge</h3>
+        <ul>
+          <li>Chess practice on Tuesday</li>
+          <li>Art lab on Wednesday</li>
+          <li>Drama warm-up on Thursday</li>
+        </ul>
+        <p class="small-note">Some activities may change each term.</p>
+      </div>
+    </section>
+
+    <section id="clubs" class="panel" tabindex="-1">
+      <div class="section-heading">
+        <p class="eyebrow">Club directory</p>
+        <h2>Choose by interest</h2>
+        <p>Use the quick filters to narrow your choices. Then read the cards for more information.</p>
+      </div>
+
+      <div class="filter-bar">
+        <label for="interestFilter">Filter by type</label>
+        <select id="interestFilter">
+          <option value="all">All clubs</option>
+          <option value="creative">Creative</option>
+          <option value="strategy">Strategy</option>
+          <option value="sport">Sport</option>
+          <option value="service">Service</option>
+        </select>
+
+        <label for="dayFilter">Day</label>
+        <select id="dayFilter">
+          <option value="all">Any day</option>
+          <option value="monday">Monday</option>
+          <option value="tuesday">Tuesday</option>
+          <option value="wednesday">Wednesday</option>
+          <option value="thursday">Thursday</option>
+        </select>
+      </div>
+
+      <div class="club-grid" id="clubGrid">
+        <article class="club-card" data-type="creative" data-day="wednesday">
+          <h3>Art Lab</h3>
+          <p>Experiment with drawing, collage, and mini design challenges.</p>
+          <ul>
+            <li>Day: Wednesday</li>
+            <li>Room: A12</li>
+            <li>Age group: Middle school</li>
+          </ul>
+          <button class="mini-button" data-club="Art Lab">I am interested</button>
+        </article>
+
+        <article class="club-card" data-type="strategy" data-day="tuesday">
+          <h3>Chess Club</h3>
+          <p>Learn tactics, play matches, and practise smart decision making.</p>
+          <ul>
+            <li>Day: Tuesday</li>
+            <li>Room: B04</li>
+            <li>Age group: Grades 6-8</li>
+          </ul>
+          <button class="mini-button" data-club="Chess Club">I am interested</button>
+        </article>
+
+        <article class="club-card" data-type="sport" data-day="monday">
+          <h3>Movement Club</h3>
+          <p>Try active games and fitness circuits in a relaxed team setting.</p>
+          <ul>
+            <li>Day: Monday</li>
+            <li>Room: Gym</li>
+            <li>Age group: Grades 6-8</li>
+          </ul>
+          <button class="mini-button" data-club="Movement Club">I am interested</button>
+        </article>
+
+        <article class="club-card" data-type="service" data-day="thursday">
+          <h3>Community Helpers</h3>
+          <p>Plan small school projects that support others and improve the campus.</p>
+          <ul>
+            <li>Day: Thursday</li>
+            <li>Room: C21</li>
+            <li>Age group: Older middle school</li>
+          </ul>
+          <button class="mini-button" data-club="Community Helpers">I am interested</button>
+        </article>
+      </div>
+
+      <p class="results-message" id="resultsMessage">Showing all clubs.</p>
+    </section>
+
+    <section id="events" class="panel" tabindex="-1">
+      <div class="section-heading">
+        <p class="eyebrow">Upcoming events</p>
+        <h2>Try something new this month</h2>
+        <p>These one-time events help students sample clubs before joining.</p>
+      </div>
+
+      <div class="events-wrap">
+        <article class="event-card featured">
+          <h3>Creative Open Studio</h3>
+          <p class="event-meta">Wednesday · 3:20 PM · Art Room</p>
+          <p>Meet student leaders, test supplies, and complete a short art challenge.</p>
+          <button class="button primary small-button event-button" data-event="Creative Open Studio">Save event</button>
+        </article>
+
+        <article class="event-card">
+          <h3>Mini Tournament Hour</h3>
+          <p class="event-meta">Tuesday · 3:15 PM · B04</p>
+          <p>Play fast strategy games and challenge a friend or a club member.</p>
+          <button class="button secondary small-button event-button" data-event="Mini Tournament Hour">Save event</button>
+        </article>
+
+        <article class="event-card">
+          <h3>Club Try-It Fair</h3>
+          <p class="event-meta">Thursday · 3:30 PM · Hall</p>
+          <p>Visit tables from several clubs and collect a stamp from each one.</p>
+          <button class="button secondary small-button event-button" data-event="Club Try-It Fair">Save event</button>
+        </article>
+      </div>
+
+      <div class="saved-box" id="savedBox" aria-live="polite">
+        No events saved yet.
+      </div>
+    </section>
+
+    <section id="join" class="panel" tabindex="-1">
+      <div class="section-heading">
+        <p class="eyebrow">Interest form</p>
+        <h2>Tell us what you might join</h2>
+        <p>Complete this form if you want more information about a club or event.</p>
+      </div>
+
+      <form id="joinForm" class="join-form" novalidate>
+        <div class="form-row">
+          <label for="studentName">Name</label>
+          <input type="text" id="studentName" name="studentName" placeholder="Your full name">
+        </div>
+
+        <div class="form-row">
+          <label for="yearGroup">Grade</label>
+          <select id="yearGroup" name="yearGroup">
+            <option value="">Select grade</option>
+            <option>Grade 6</option>
+            <option>Grade 7</option>
+            <option>Grade 8</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="choice">Club or event</label>
+          <input type="text" id="choice" name="choice" placeholder="Type one option or use a quick button above">
+        </div>
+
+        <div class="form-row">
+          <label for="reason">Why are you interested?</label>
+          <textarea id="reason" name="reason" rows="4" placeholder="Tell us a little about your interest."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="button primary">Send interest</button>
+          <button type="reset" class="button secondary">Clear form</button>
+        </div>
+
+        <p id="formMessage" class="form-message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="help" class="panel" tabindex="-1">
+      <div class="section-heading">
+        <p class="eyebrow">Need help?</p>
+        <h2>Frequently asked questions</h2>
+        <p>These questions may help you decide what to do next.</p>
+      </div>
+
+      <div class="faq-list">
+        <details>
+          <summary>Do I need experience to join a club?</summary>
+          <p>No. Most clubs welcome beginners and help students learn as they go.</p>
+        </details>
+        <details>
+          <summary>Can I try an activity before I decide?</summary>
+          <p>Yes, special events and trial sessions are listed on the events page.</p>
+        </details>
+        <details>
+          <summary>Who can answer questions?</summary>
+          <p>You can ask a teacher, activity leader, or student services team member.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Northbridge School Activities · Helping students explore school life</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
